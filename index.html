@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timo Kaiser — Multiple Object Tracking, Cell Tracking &amp; Computer Vision</title>
+  <meta name="description" content="Timo Kaiser is a Postdoctoral Researcher at Leibniz University Hannover (TNT) and former Startup Co-Founder &amp; CTO focusing on multiple object tracking—specifically biologically consistent cell tracking—alongside uncertainty quantification and efficient computer vision.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Timo Kaiser — Multiple Object &amp; Cell Tracking Researcher">
+  <meta property="og:description" content="Postdoctoral Researcher at Leibniz University Hannover (TNT) &amp; former Startup CTO. Multiple object tracking, live-cell tracking, uncertainty quantification, and resource-efficient vision.">
+  <meta name="theme-color" content="#0d6e6e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d6e6e'/%3E%3Ccircle cx='11' cy='16' r='3.5' fill='none' stroke='%23ffffff' stroke-width='1.8'/%3E%3Ccircle cx='21.5' cy='11' r='2.6' fill='%2399f6e4'/%3E%3Ccircle cx='21.5' cy='21' r='2.6' fill='%2399f6e4'/%3E%3Cpath d='M14.3 14.5 L19 12 M14.3 17.5 L19 20' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Timo Kaiser",
+    "honorificPrefix": "Dr.-Ing.",
+    "jobTitle": "Postdoctoral Researcher",
+    "affiliation": {
+      "@type": "Organization",
+      "name": "Institute for Information Processing (TNT), Leibniz University Hannover"
+    },
+    "email": "mailto:timo.kaiser93@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Hannover",
+      "addressCountry": "DE"
+    },
+    "knowsAbout": [
+      "Computer Vision",
+      "Multiple Object Tracking",
+      "Cell Tracking",
+      "Uncertainty Quantification",
+      "Foundation Models",
+      "Interpretable Machine Learning",
+      "Resource-Efficient AI",
+      "Applied Computer Vision"
+    ],
+    "sameAs": [
+      "https://scholar.google.de/citations?user=L-SQX2YAAAAJ",
+      "https://github.com/TimoK93",
+      "https://www.linkedin.com/in/timo-kaiser-3880021b8",
+      "https://www.tnt.uni-hannover.de/en/staff/kaiser/"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Timo Kaiser home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24">
+            <rect width="28" height="28" rx="7" fill="currentColor" opacity="0.12"/>
+            <circle cx="9.5" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="19" cy="9.5" r="2.3" fill="currentColor"/>
+            <circle cx="19" cy="18.5" r="2.3" fill="currentColor"/>
+            <path d="M12.3 12.7 L16.7 10.5 M12.3 15.3 L16.7 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Timo Kaiser</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#research">Research</a>
+        <a href="#publications">Publications</a>
+        <a href="#software">Open Source</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-cv-sm" href="assets/cv.pdf" target="_blank" rel="noopener">CV</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section id="top" class="hero section">
+      <div class="container hero-grid">
+        <aside class="profile-card">
+          <div class="portrait-frame">
+            <img src="assets/portrait.jpg" alt="Portrait of Timo Kaiser" width="480" height="560">
+          </div>
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to Research, Postdoc &amp; Senior Roles · 2027
+          </div>
+          <div class="profile-meta">
+            <div class="meta-row">
+              <span class="meta-label">Affiliation</span>
+              <span class="meta-value">Leibniz University Hannover (TNT)</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-label">Location</span>
+              <span class="meta-value">Hannover, Germany · Remote EU/US</span>
+            </div>
+          </div>
+          <div class="profile-links">
+            <a class="link-chip link-chip-primary" href="mailto:timo.kaiser93@gmail.com">Email</a>
+            <a class="link-chip" href="assets/cv.pdf" target="_blank" rel="noopener">CV (EN)</a>
+            <a class="link-chip" href="assets/cv_de.pdf" target="_blank" rel="noopener">CV (DE)</a>
+            <a class="link-chip" href="https://scholar.google.de/citations?user=L-SQX2YAAAAJ" target="_blank" rel="noopener">Scholar</a>
+            <a class="link-chip" href="https://github.com/TimoK93" target="_blank" rel="noopener">GitHub</a>
+            <a class="link-chip" href="https://www.linkedin.com/in/timo-kaiser-3880021b8" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="link-chip" href="https://www.tnt.uni-hannover.de/en/staff/kaiser/" target="_blank" rel="noopener">LUH TNT</a>
+          </div>
+        </aside>
+
+        <div class="hero-content">
+          <p class="eyebrow">Postdoctoral Researcher · Dr.-Ing. · Former Startup CTO</p>
+          <h1>Timo Kaiser</h1>
+          <p class="lead">
+            My research focuses on <strong>multiple object tracking</strong> in live-cell microscopy—combining biologically consistent lineage modeling, uncertainty quantification, and efficient computer vision with hands-on experience shipping real-world vision products.
+          </p>
+          <p class="bio-sub">
+            I completed my Ph.D. (<em>Dr.-Ing.</em>) at the <a href="https://www.tnt.uni-hannover.de/en/staff/kaiser/" target="_blank" rel="noopener">Institute for Information Processing (TNT)</a> under Prof. Dr.-Ing. Bodo Rosenhahn in October 2026 with a dissertation on <em>Biologically Consistent Cell Tracking Through Uncertainty Quantification</em>. Beyond cell tracking, my research covers <strong>uncertainty quantification</strong>—from aleatoric motion uncertainty in tracking to fast post-hoc Bayesian uncertainty for vision foundation models (<em>UncertainSAM</em>)—as well as <strong>network pruning and sparse neural networks for autonomous driving</strong>, where I led our group's work in the federal <strong>GreenAutoML4FAS</strong> project on energy-efficient perception for Advanced Driver Assistance Systems. Previously, I co-founded <strong>corvitac GmbH</strong> as CTO to build real-time computer vision products for livestock tracking, and started my career with a vocational apprenticeship in mechatronics followed by an M.Sc. in Mechatronics.
+          </p>
+
+          <!-- Domain-specific interactive schematic: Mitosis-aware MHT (IEEE TMI 2025, Fig. 3) -->
+          <figure class="lineage-figure" aria-label="Interactive schematic of mitosis-aware multi-hypothesis cell tracking">
+            <canvas id="lineage-canvas" width="720" height="156"></canvas>
+            <figcaption>
+              <span>Mitosis-aware MHT: resolving an ambiguous split (k=2) a posteriori via cell-cycle costs (k=5)</span>
+              <button id="lineage-reset" type="button" class="caption-btn">Replay MHT</button>
+            </figcaption>
+          </figure>
+
+          <!-- Quick metrics strip -->
+          <div class="metrics-strip">
+            <div class="metric">
+              <span class="metric-num">11</span>
+              <span class="metric-label">Papers · 7 First/Co-First</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">Ph.D.</span>
+              <span class="metric-label">Dr.-Ing. · Oct 2026</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">Co-Founder</span>
+              <span class="metric-label">CTO, corvitac GmbH</span>
+            </div>
+            <div class="metric">
+              <span class="metric-num">Lecturer</span>
+              <span class="metric-label">HsH · 11 Theses Supervised</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH PILLARS -->
+    <section id="research" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Research Agenda</p>
+          <h2>From live-cell tracking to foundation-model uncertainty and efficient vision</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3>Bioimaging &amp; Cell Tracking</h3>
+            <p>
+              Developing mitosis-aware multi-hypothesis trackers and principled evaluation metrics (<strong>CHOTA</strong>, <code>py-ctcmetrics</code>) that respect biological lineage constraints under ambiguity and occlusion in live-cell microscopy.
+            </p>
+            <p class="pillar-tags">IEEE TMI · ECCVW · ICCV · Cell Tracking Challenge</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3>Uncertainty &amp; Foundation Models</h3>
+            <p>
+              Enabling fast, calibrated post-hoc uncertainty quantification for vision foundation models (<strong>UncertainSAM</strong> for SAM/SAM2) alongside co-authored work on globally interpretable, calibrated classifiers (QPM, CHiQPM, MonoQPM).
+            </p>
+            <p class="pillar-tags">ICML · NeurIPS · ICLR · TMLR</p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3>Efficient &amp; Applied Vision</h3>
+            <p>
+              Developing resource-efficient and robust vision methods—from adaptive sparse neural networks (<strong>HyperSparse</strong>) and the federal <strong>GreenAutoML4FAS</strong> (€1.51M ADAS project) to practical real-world tracking systems.
+            </p>
+            <p class="pillar-tags">ICCVW · CVPRW · GreenAutoML4FAS · Applied CV</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="section">
+      <div class="container">
+        <div class="section-head section-head-row">
+          <div>
+            <p class="eyebrow">Publications</p>
+            <h2>Selected Papers &amp; Preprints</h2>
+          </div>
+          <p class="pub-note">
+            <strong>9 peer-reviewed</strong> (6 main-track / journals, 3 top-conference workshops) &amp; <strong>2 preprints</strong>.<br>
+            <span>* Denotes equal contribution (co-first authorship).</span>
+          </p>
+        </div>
+
+        <div class="filter-bar" role="toolbar" aria-label="Filter publications">
+          <button class="filter-btn active" data-filter="all" type="button">All <span class="count">11</span></button>
+          <button class="filter-btn" data-filter="first" type="button">First / Co-First <span class="count">7</span></button>
+          <button class="filter-btn" data-filter="main" type="button">Main Track &amp; Journals <span class="count">6</span></button>
+          <button class="filter-btn" data-filter="bio" type="button">Tracking &amp; Bioimaging <span class="count">4</span></button>
+          <button class="filter-btn" data-filter="uq" type="button">UQ &amp; Interpretability <span class="count">4</span></button>
+          <button class="filter-btn" data-filter="efficient" type="button">Efficient &amp; Robust ML <span class="count">3</span></button>
+        </div>
+
+        <div id="pub-list" class="pub-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- OPEN SOURCE -->
+    <section id="software" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Open Source</p>
+          <h2>Software, Benchmarks &amp; Public Releases</h2>
+        </div>
+
+        <div class="repo-grid">
+          <a class="repo-card" href="https://github.com/CellTrackingChallenge/py-ctcmetrics" target="_blank" rel="noopener">
+            <div class="repo-top">
+              <span class="repo-name">py-ctcmetrics</span>
+              <span class="repo-badge">PyPI · Official CTC</span>
+            </div>
+            <p>Author and maintainer of the official Python evaluation package for the Cell Tracking Challenge, providing standardized tracking benchmarks and the CHOTA metric.</p>
+            <span class="repo-foot">CellTrackingChallenge/py-ctcmetrics &rarr;</span>
+          </a>
+
+          <a class="repo-card" href="https://github.com/GreenAutoML4FAS/UncertainSAM" target="_blank" rel="noopener">
+            <div class="repo-top">
+              <span class="repo-name">UncertainSAM</span>
+              <span class="repo-badge">ICML 2025</span>
+            </div>
+            <p>Fast post-hoc Bayesian uncertainty quantification for the Segment Anything Model (SAM / SAM2) without costly retraining or heavy ensemble overhead.</p>
+            <span class="repo-foot">GreenAutoML4FAS/UncertainSAM &rarr;</span>
+          </a>
+
+          <a class="repo-card" href="https://github.com/TimoK93/BiologicalNeeds" target="_blank" rel="noopener">
+            <div class="repo-top">
+              <span class="repo-name">BiologicalNeeds</span>
+              <span class="repo-badge">IEEE TMI 2025</span>
+            </div>
+            <p>Mitosis-aware multi-hypothesis cell tracker combining aleatoric uncertainty modeling with biologically consistent lineage reconstruction.</p>
+            <span class="repo-foot">TimoK93/BiologicalNeeds &rarr;</span>
+          </a>
+
+          <a class="repo-card" href="https://github.com/TimoK93/ApLift" target="_blank" rel="noopener">
+            <div class="repo-top">
+              <span class="repo-name">ApLift</span>
+              <span class="repo-badge">ICCV 2021</span>
+            </div>
+            <p>Scalable approximate message-passing solver for Lifted Disjoint Paths (LDP), enabling higher-order multiple object tracking on crowded benchmarks.</p>
+            <span class="repo-foot">TimoK93/ApLift &rarr;</span>
+          </a>
+
+          <a class="repo-card" href="https://github.com/tnt-LUH/compensation_learning" target="_blank" rel="noopener">
+            <div class="repo-top">
+              <span class="repo-name">Compensation Learning</span>
+              <span class="repo-badge">CVPRW 2023</span>
+            </div>
+            <p>PyTorch implementation of Compensation Learning for robust semantic segmentation under label noise and challenging domain conditions.</p>
+            <span class="repo-foot">tnt-LUH/compensation_learning &rarr;</span>
+          </a>
+
+          <a class="repo-card" href="https://github.com/TimoK93/blind_knowledge_distillation" target="_blank" rel="noopener">
+            <div class="repo-top">
+              <span class="repo-name">Blind Knowledge Distillation</span>
+              <span class="repo-badge">Robust ML</span>
+            </div>
+            <p>Self-distillation and blind knowledge distillation framework improving deep image classification robustness against noisy labels.</p>
+            <span class="repo-foot">TimoK93/blind_knowledge_distillation &rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & TEACHING -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Background</p>
+          <h2>Experience, Education &amp; Teaching</h2>
+        </div>
+
+        <div class="exp-grid">
+          <div>
+            <h3 class="col-title">Research &amp; Industry</h3>
+            <ol class="timeline">
+              <li>
+                <span class="t-date">10/2026 – Present</span>
+                <div class="t-body">
+                  <h4>Postdoctoral Researcher</h4>
+                  <p class="t-org">Leibniz University Hannover — Institute for Information Processing (TNT)</p>
+                  <p>Continuing research on multiple object and cell tracking in bioimaging, foundation-model uncertainty, and efficient vision while leading publications and mentoring students.</p>
+                </div>
+              </li>
+              <li>
+                <span class="t-date">05/2020 – 10/2026</span>
+                <div class="t-body">
+                  <h4>Research Associate &amp; Ph.D. (Dr.-Ing.)</h4>
+                  <p class="t-org">Leibniz University Hannover (TNT) · Prof. Dr.-Ing. Bodo Rosenhahn</p>
+                  <p>Ph.D. dissertation: <em>Biologically Consistent Cell Tracking Through Uncertainty Quantification</em>. Led TNT execution in the €1.51M federal <strong>GreenAutoML4FAS</strong> ADAS project.</p>
+                </div>
+              </li>
+              <li>
+                <span class="t-date">05/2019 – 06/2023</span>
+                <div class="t-body">
+                  <h4>Co-Founder &amp; CTO <span class="t-sub">(Technical Advisor from 01/2022)</span></h4>
+                  <p class="t-org">corvitac GmbH, Hannover</p>
+                  <p>Spun out of an EU/federal EXIST grant; built camera-based livestock tracking products (<em>PigCounter</em>) from prototype to commercial launch.</p>
+                </div>
+              </li>
+              <li>
+                <span class="t-date">07/2015 – 09/2018</span>
+                <div class="t-body">
+                  <h4>Working Student — SW &amp; HW Quality Assurance</h4>
+                  <p class="t-org">Rohde &amp; Schwarz GmbH &amp; Co. KG, Hannover</p>
+                  <p>Built automated software and hardware verification suites across active release cycles.</p>
+                </div>
+              </li>
+              <li>
+                <span class="t-date">08/2011 – 08/2014</span>
+                <div class="t-body">
+                  <h4>Mechatronics Technician &amp; IHK Apprenticeship</h4>
+                  <p class="t-org">Graepel Löningen GmbH &amp; Co. KG</p>
+                  <p>Assembly, commissioning, and maintenance of industrial electrical and automation systems.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="col-title">Education, Teaching &amp; Grants</h3>
+            <ol class="timeline">
+              <li>
+                <span class="t-date">09/2024 – Present</span>
+                <div class="t-body">
+                  <h4>Adjunct Lecturer (<em>Lehrbeauftragter</em>)</h4>
+                  <p class="t-org">Hochschule Hannover (HsH) — Faculty I, Winter Semesters</p>
+                  <p>Independently coordinate and lecture <em>Introduction to Computer Science</em> (4 hrs/week), including exercises and examinations.</p>
+                </div>
+              </li>
+              <li>
+                <span class="t-date">2020 – 2026</span>
+                <div class="t-body">
+                  <h4>Thesis Supervision &amp; Lab Teaching</h4>
+                  <p class="t-org">Leibniz University Hannover</p>
+                  <p>Supervised 6 Master's theses, 4 research projects, and 1 Bachelor's thesis; ran exercises and labs for <em>Digital Image Processing</em>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="t-date">2023 – 2024</span>
+                <div class="t-body">
+                  <h4>“Promotion plus+ qualified”</h4>
+                  <p class="t-org">Leibniz University Hannover</p>
+                  <p>Structured leadership and management training program for non-academic executive careers.</p>
+                </div>
+              </li>
+              <li>
+                <span class="t-date">10/2014 – 03/2020</span>
+                <div class="t-body">
+                  <h4>M.Sc. &amp; B.Sc. in Mechatronics</h4>
+                  <p class="t-org">Leibniz University Hannover</p>
+                  <p>M.Sc. specialization in image processing &amp; software engineering (CRF multi-object tracking thesis); B.Sc. focus on robotics.</p>
+                </div>
+              </li>
+              <li>
+                <span class="t-date">09/2018 – 09/2019</span>
+                <div class="t-body">
+                  <h4>EXIST Founders Grant (ATZ)</h4>
+                  <p class="t-org">European Social Fund &amp; German Federal Ministry (BMWK)</p>
+                  <p>Competitive startup grant supporting prototype development and founding of corvitac GmbH.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-alt contact-section">
+      <div class="container contact-grid">
+        <div>
+          <p class="eyebrow">Get in Touch</p>
+          <h2>Let's talk research, bioimaging, or applied AI</h2>
+          <p class="contact-desc">
+            I am based in Hannover, Germany, and open to <strong>Research Scientist</strong>, <strong>Postdoctoral Fellow</strong>, and <strong>Senior Computer Vision / Applied AI</strong> roles starting in 2027 (remote EU/US, hybrid Germany, or local Hannover/Hildesheim/Göttingen).
+          </p>
+        </div>
+
+        <div class="contact-card">
+          <div class="contact-row">
+            <span class="meta-label">Email</span>
+            <div class="email-copy-row">
+              <a href="mailto:timo.kaiser93@gmail.com">timo.kaiser93@gmail.com</a>
+              <button class="mini-btn" type="button" data-copy-email="timo.kaiser93@gmail.com">Copy</button>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="meta-label">Curriculum Vitae</span>
+            <div class="cv-links">
+              <a href="assets/cv.pdf" target="_blank" rel="noopener">English Resume / Research CV (PDF)</a>
+              <a href="assets/cv_de.pdf" target="_blank" rel="noopener">Deutscher Lebenslauf (PDF)</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="meta-label">Profiles</span>
+            <div class="profile-inline">
+              <a href="https://scholar.google.de/citations?user=L-SQX2YAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+              <span>&middot;</span>
+              <a href="https://github.com/TimoK93" target="_blank" rel="noopener">GitHub</a>
+              <span>&middot;</span>
+              <a href="https://www.linkedin.com/in/timo-kaiser-3880021b8" target="_blank" rel="noopener">LinkedIn</a>
+              <span>&middot;</span>
+              <a href="https://www.tnt.uni-hannover.de/en/staff/kaiser/" target="_blank" rel="noopener">LUH TNT</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> Timo Kaiser · Hannover, Germany</span>
+      <span>Hosted on GitHub Pages · No trackers or cookies</span>
+    </div>
+  </footer>
+
+  <script src="thumbs.js?v=2"></script>
+  <script src="script.js?v=2"></script>
+</body>
+</html>
